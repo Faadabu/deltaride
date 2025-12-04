@@ -488,6 +488,96 @@ footer {
     border-top: 1px solid rgba(255,255,255,0.1);
 }
 
+.contact {
+    padding: 8rem 5%;
+    background: var(--light-gray);
+}
+
+.contact h2 {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 4rem;
+    color: var(--primary-color);
+}
+
+.contact-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-form {
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    border: 1px solid var(--light-gray);
+}
+
+.form-group {
+    margin-bottom: 2rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--light-gray);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--text-dark);
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #999;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(29, 52, 132, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-btn {
+    width: 100%;
+    background: var(--primary-color);
+    border: none;
+    padding: 1.2rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.contact-btn:hover {
+    background: var(--primary-hover);
+}
+
+.contact-btn span {
+    font-size: 1.2rem;
+}
+
 @media (max-width: 1200px) {
     .nav-links { gap: 1.2rem; }
     .nav-links a { font-size: 0.9rem; }
@@ -522,11 +612,13 @@ footer {
     .cta-btn { padding: 0.7rem 1.5rem; font-size: 0.95rem; }
     .logo img { height: 100px; }
     .service-card { min-width: 260px; max-width: 260px; }
-    .services h2, .why-section h2, .about h2, .partners h2 { font-size: 2rem; }
+    .services h2, .why-section h2, .about h2, .partners h2, .contact h2 { font-size: 2rem; }
     .drivers-text h2 { font-size: 2rem; }
     .drivers-text p, .drivers-text ul li { font-size: 1rem; }
     .why-section .subtitle { font-size: 1rem; }
     .about p { font-size: 1rem; }
     .partners-grid { grid-template-columns: 1fr; }
     .footer-section ul { gap: 1rem; justify-content: center; }
+    .contact-form { padding: 2rem 1.5rem; }
+    .form-group input, .form-group textarea { padding: 0.8rem 1rem; }
 }
