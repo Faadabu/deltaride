@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="DeltaRide - Move Smart and Ride Smart across Delta State. Fast, safe, reliable and affordable rides and deliveries powered by CNG and electric mobility.">
     <title>DeltaRide - Move Smart. Ride Smart</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/x-icon" href="images/Logo_Icon.ico">
+    <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
     <nav role="navigation" aria-label="Main navigation">
@@ -18,9 +19,9 @@
             <li><a href="#drivers">For Drivers</a></li>
             <li><a href="#business">For Business</a></li>
             <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#contact" onclick="showForm('business')">Contact</a></li>
         </ul>
-        <a href="https://forms.google.com/" target="_blank" rel="noopener noreferrer" class="cta-btn">Partner With Us</a>
+        <a href="#contact" onclick="showForm('partner')" class="cta-btn">Partner With Us</a>
     </nav>
 
     <section id="home" class="hero">
@@ -28,8 +29,8 @@
             <h1>Move Smart and Ride Smart across Delta State</h1>
             <p>Fast, safe, reliable and affordable rides and deliveries powered by CNG and electric mobility.</p>
             <div class="hero-buttons">
-                <a href="https://forms.google.com/" target="_blank" rel="noopener noreferrer" class="cta-btn">Join the Waitlist</a>
-                <a href="https://forms.google.com/" target="_blank" rel="noopener noreferrer" class="cta-btn secondary">Partner With Us</a>
+                <a href="#contact" onclick="showForm('waitlist')" class="cta-btn">Join the Waitlist</a>
+                <a href="#contact" onclick="showForm('partner')" class="cta-btn secondary">Partner With Us</a>
             </div>
             <p class="hero-note">DeltaRide is building the most reliable mobility platform for people, businesses and communities in Delta State.</p>
         </div>
@@ -122,8 +123,8 @@
                     <li>Work-and-earn model available</li>
                 </ul>
                 <div class="drivers-buttons">
-                    <a href="https://forms.google.com/" target="_blank" rel="noopener noreferrer" class="cta-btn">Sign Up as a Driver</a>
-                    <a href="https://forms.google.com/" target="_blank" rel="noopener noreferrer" class="cta-btn secondary">Partner Your Vehicles</a>
+                    <a href="#contact" onclick="showForm('waitlist')" class="cta-btn">Sign Up as a Driver</a>
+                    <a href="#contact" onclick="showForm('partner')" class="cta-btn secondary">Partner Your Vehicles</a>
                 </div>
             </div>
             <div class="drivers-image" style="background-image: url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800');"></div>
@@ -143,7 +144,7 @@
                     <li>Last-mile logistics</li>
                     <li>Dedicated fleet outsourcing</li>
                 </ul>
-                <a href="https://forms.google.com/" target="_blank" rel="noopener noreferrer" class="cta-btn">Talk to Our Business Team</a>
+                <a href="#contact" onclick="showForm('business')" class="cta-btn">Talk to Our Business Team</a>
             </div>
         </div>
     </section>
@@ -171,33 +172,124 @@
     </section>
 
     <section id="contact" class="contact">
-        <h2>Contact Us</h2>
+        <h2>Get Started</h2>
         <div class="contact-container">
-            <form class="contact-form">
-                <div class="form-group">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" name="name" placeholder="Your name" required>
-                </div>
+            <div class="form-accordion">
                 
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion('business')">
+                        <span>Business Inquiry</span>
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div id="business-form" class="accordion-content">
+                        <form class="contact-form">
+                            <div class="form-group">
+                                <label for="business-name">Name</label>
+                                <input type="text" id="business-name" name="name" placeholder="Your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="business-email">Email</label>
+                                <input type="email" id="business-email" name="email" placeholder="your.email@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="business-subject">Subject</label>
+                                <input type="text" id="business-subject" name="subject" placeholder="What is this about?" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="business-message">Message</label>
+                                <textarea id="business-message" name="message" placeholder="Tell us about your business needs..." rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="cta-btn contact-btn">
+                                <span>✈</span> Send Message
+                            </button>
+                        </form>
+                    </div>
                 </div>
-                
-                <div class="form-group">
-                    <label for="subject">Subject</label>
-                    <input type="text" id="subject" name="subject" placeholder="What is this about?" required>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion('waitlist')">
+                        <span>Join Waitlist</span>
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div id="waitlist-form" class="accordion-content">
+                        <form class="contact-form">
+                            <div class="form-group">
+                                <label for="waitlist-name">Full Name</label>
+                                <input type="text" id="waitlist-name" name="fullName" placeholder="Your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="waitlist-email">Email</label>
+                                <input type="email" id="waitlist-email" name="email" placeholder="your.email@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="waitlist-phone">Phone Number</label>
+                                <input type="tel" id="waitlist-phone" name="phone" placeholder="+234 xxx xxx xxxx" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="waitlist-city">City / Preferred Pickup Area</label>
+                                <input type="text" id="waitlist-city" name="city" placeholder="e.g. Asaba, Warri, Sapele" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="waitlist-service">Type of Service Interested In</label>
+                                <select id="waitlist-service" name="service" required>
+                                    <option value="">Select a service</option>
+                                    <option value="ride">Ride</option>
+                                    <option value="logistics">Logistics</option>
+                                    <option value="mass-transit">Mass Transit</option>
+                                    <option value="corporate">Corporate Mobility</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="cta-btn contact-btn">
+                                <span>🚀</span> Join Waitlist
+                            </button>
+                        </form>
+                    </div>
                 </div>
-                
-                <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" placeholder="Tell me about your project..." rows="6" required></textarea>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion('partner')">
+                        <span>Partner Your Vehicle</span>
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div id="partner-form" class="accordion-content">
+                        <form class="contact-form">
+                            <div class="form-group">
+                                <label for="partner-name">Full Name</label>
+                                <input type="text" id="partner-name" name="fullName" placeholder="Your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="partner-phone">Phone Number</label>
+                                <input type="tel" id="partner-phone" name="phone" placeholder="+234 xxx xxx xxxx" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="partner-email">Email Address</label>
+                                <input type="email" id="partner-email" name="email" placeholder="your.email@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="partner-location">City / Location</label>
+                                <input type="text" id="partner-location" name="location" placeholder="e.g. Asaba, Warri, Sapele" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="partner-vehicle-type">Type of Vehicle</label>
+                                <select id="partner-vehicle-type" name="vehicleType" required>
+                                    <option value="">Select vehicle type</option>
+                                    <option value="car">Car</option>
+                                    <option value="tricycle">Tricycle</option>
+                                    <option value="bike">Bike</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="partner-vehicle-model">Vehicle Model & Year</label>
+                                <input type="text" id="partner-vehicle-model" name="vehicleModel" placeholder="e.g. Toyota Corolla 2020" required>
+                            </div>
+                            <button type="submit" class="cta-btn contact-btn">
+                                <span>🤝</span> Partner With Us
+                            </button>
+                        </form>
+                    </div>
                 </div>
-                
-                <button type="submit" class="cta-btn contact-btn">
-                    <span>✈</span> Send Message
-                </button>
-            </form>
+
+            </div>
         </div>
     </section>
 

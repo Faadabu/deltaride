@@ -55,3 +55,42 @@ function scrollServices(direction) {
         grid.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     }
 }
+
+function toggleAccordion(formId) {
+    const content = document.getElementById(formId + '-form');
+    const header = content.previousElementSibling;
+    const allContents = document.querySelectorAll('.accordion-content');
+    const allHeaders = document.querySelectorAll('.accordion-header');
+    
+    allContents.forEach(item => {
+        if (item !== content) {
+            item.classList.remove('active');
+        }
+    });
+    
+    allHeaders.forEach(item => {
+        if (item !== header) {
+            item.classList.remove('active');
+        }
+    });
+    
+    content.classList.toggle('active');
+    header.classList.toggle('active');
+}
+
+function showForm(formType) {
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    
+    setTimeout(() => {
+        const content = document.getElementById(formType + '-form');
+        const header = content.previousElementSibling;
+        const allContents = document.querySelectorAll('.accordion-content');
+        const allHeaders = document.querySelectorAll('.accordion-header');
+        
+        allContents.forEach(item => item.classList.remove('active'));
+        allHeaders.forEach(item => item.classList.remove('active'));
+        
+        content.classList.add('active');
+        header.classList.add('active');
+    }, 800);
+}

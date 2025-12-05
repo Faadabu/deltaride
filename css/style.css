@@ -578,6 +578,87 @@ footer {
     font-size: 1.2rem;
 }
 
+.form-accordion {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.accordion-item {
+    margin-bottom: 1rem;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 1.5rem 2rem;
+    background: var(--white);
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    transition: all 0.3s;
+}
+
+.accordion-header:hover {
+    background: var(--light-gray);
+}
+
+.accordion-header.active {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.accordion-icon {
+    font-size: 1.5rem;
+    transition: transform 0.3s;
+}
+
+.accordion-header.active .accordion-icon {
+    transform: rotate(45deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    background: var(--white);
+}
+
+.accordion-content.active {
+    max-height: 1000px;
+}
+
+.accordion-content .contact-form {
+    margin: 0;
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--light-gray);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--text-dark);
+    font-size: 1rem;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(29, 52, 132, 0.1);
+}
+
 @media (max-width: 1200px) {
     .nav-links { gap: 1.2rem; }
     .nav-links a { font-size: 0.9rem; }
@@ -620,5 +701,6 @@ footer {
     .partners-grid { grid-template-columns: 1fr; }
     .footer-section ul { gap: 1rem; justify-content: center; }
     .contact-form { padding: 2rem 1.5rem; }
-    .form-group input, .form-group textarea { padding: 0.8rem 1rem; }
+    .form-group input, .form-group textarea, .form-group select { padding: 0.8rem 1rem; }
+    .accordion-header { padding: 1rem 1.5rem; font-size: 1rem; }
 }
